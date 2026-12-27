@@ -4,16 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11182d">
-  <title>새해 인사 엽서 · 별눈 마을</title>
-  <meta name="description" content="눈 내리는 마을을 꾸며 새해 인사 엽서 한 장을 만들어 보세요.">
-  <meta property="og:title" content="새해 인사 엽서 · 별눈 마을">
-  <meta property="og:description" content="눈 내리는 마을을 꾸며 새해 인사 엽서 한 장을 만들어 보세요.">
+  <title>별눈 마을 엽서</title>
+  <meta name="description" content="눈 내리는 마을에 장식을 하나씩 더하며 친구와 주고받는 엽서예요.">
+  <meta property="og:title" content="별눈 마을 엽서">
+  <meta property="og:description" content="눈 내리는 마을에 장식을 하나씩 더하며 친구와 주고받는 엽서예요.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://open330.github.io/byeolnun/newyear-card-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="장식이 하나씩 늘어나 불꽃놀이가 열린 별눈 마을 엽서 세 장">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <style>
 :root{color-scheme:dark;color:#f0edf6;background:#11182d;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:radial-gradient(ellipse at 50% 20%,#2b3555,transparent 75%)}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;background:radial-gradient(ellipse at 50% 20%,#2b3555,transparent 75%)}
 h1,p{margin:0}
 h1{font-size:20px;letter-spacing:-.04em}
 h1:focus{outline:none}
@@ -21,12 +27,13 @@ main{width:100%;max-width:480px;margin:0 auto;padding:10px 14px 12px}
 header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
 header p{color:#bdc9e4;font-size:13px}
 @media(max-width:350px){header p{display:none}}
-.desk{display:flex;justify-content:center}
+.desk{position:relative;display:flex;justify-content:center}
 .card{position:relative;width:300px;height:375px;border-radius:4px;overflow:hidden;box-shadow:0 12px 34px #090f23b0}
 #paper{position:absolute;top:0;left:0;width:100%;height:100%}
 .picture{position:absolute;overflow:hidden;background:#262b50}
 /* Drawn at one size whatever the screen's, so the saved sky is the sky on screen. */
 #sky{position:absolute;top:0;left:0;width:436px;height:440px;transform-origin:0 0}
+#fire{position:absolute;top:0;left:0;width:436px;height:440px;transform-origin:0 0}
 #scene{position:absolute;top:0;left:0;width:100%;height:100%}
 #spots button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;border-radius:50%}
 #spots button::before{content:"";position:absolute;top:9px;left:9px;width:26px;height:26px;border-radius:50%;border:2px solid #fff3cdb0;background:#1a254066;color:#fff3cd;font:700 17px/21px system-ui,sans-serif}
@@ -34,13 +41,14 @@ header p{color:#bdc9e4;font-size:13px}
 #spots button[data-empty="false"]::before{top:16px;left:16px;width:12px;height:12px;background:#fff3cdb0;border-color:#1a254066}
 #spots button[aria-pressed="true"]::before{border-color:#ffdc91;background:#ffdc91;color:#292238;box-shadow:0 0 0 4px #ffdc9155}
 #trouble{position:absolute;top:30%;left:8%;right:8%;padding:12px;border-radius:8px;background:#17213a;font-size:14px;text-align:center}
-.tools{margin-top:9px}
+.tools{position:relative;margin-top:9px}   /* above the card's shadow */
 .tools>*+*{margin-top:7px}
 #spot-note{color:#ffe0a4;font-size:13px;line-height:1.4}
 button,input,.gold{font:inherit}
-button,a.gold{min-height:44px;cursor:pointer;border:1px solid #637396;border-radius:8px;background:#293957;color:#f5f0ff;padding:7px 10px;font-size:14px;font-weight:680;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+button,#save{min-height:44px;cursor:pointer;border:1px solid #637396;border-radius:8px;background:#293957;color:#f5f0ff;padding:7px 10px;font-size:14px;font-weight:680;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 button[aria-pressed="true"]{border-color:#ffdc91;background:#544762}
-.gold,a.gold{background:#f0cf8e;border-color:#ffdfa0;color:#292238;text-decoration:none;text-align:center;line-height:28px}
+.gold{background:#f0cf8e;border-color:#ffdfa0;color:#292238;}
+#save{color:#f5f0ff;text-decoration:none;text-align:center;line-height:28px}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #f5d594;outline-offset:2px}
 button:disabled{opacity:.5;cursor:default}
 #kinds{display:grid;grid-template-columns:repeat(5,1fr);grid-gap:6px}
@@ -54,9 +62,48 @@ button:disabled{opacity:.5;cursor:default}
 .words input{flex:1;min-width:0;min-height:44px;border:1px solid #526587;border-radius:8px;background:#10192f;color:#f2effb;padding:7px 10px;font-size:16px}
 input::placeholder{color:#aab7d1}
 #finish{min-width:104px}
-#result{display:block;width:auto;max-width:100%;max-height:calc(100vh - 290px);min-height:240px;margin:0 auto 12px;border-radius:4px;box-shadow:0 12px 34px #090f23b0}
-@supports(height:1svh){#result{max-height:calc(100svh - 210px)}}
-#finished .row>*{flex:1}
+#result{display:block;width:auto;max-width:100%;max-height:calc(100vh - 400px);min-height:240px;margin:0 auto 12px;border-radius:4px;box-shadow:0 12px 34px #090f23b0}
+@supports(height:1svh){#result{max-height:calc(100svh - 320px)}}
+.wide>*{flex:1}
+h2{margin:0;font-size:18px;letter-spacing:-.03em}
+h2:focus{outline:none}
+#broken{margin-bottom:8px;padding:9px 11px;border:1px solid #b98a6a;border-radius:8px;background:#3a2c3c;font-size:14px;line-height:1.45}
+#newest{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid #ffdc91;animation:newest 1.6s ease-out infinite}
+@keyframes newest{from{transform:scale(.5);opacity:1}to{transform:scale(1.7);opacity:0}}
+.head{justify-content:space-between}
+#progress{display:flex}
+#progress i{width:20px;height:20px;margin-left:5px;border-radius:50%;border:2px solid #637396;color:#8fa0c4;font:700 12px/16px system-ui,sans-serif;text-align:center}
+#progress .on{border-color:#ffdc91;background:#ffdc91;color:#292238}
+#reading-note{color:#d6deef;font-size:14px;line-height:1.5}
+#reading.sealed{visibility:hidden}
+.plain{display:block;width:100%}
+.plain:not(.gold){border-color:transparent;background:none;color:#bdc9e4}
+#others-row{font-size:13px;color:#bdc9e4}
+#others{display:flex;flex:1;min-width:0;overflow-x:auto}
+#others button{flex:none;margin-right:6px}
+#send{margin-bottom:12px;padding:12px;border-radius:10px;background:#1b2642}
+#send-about,#send-note{font-size:14px;line-height:1.5}
+#send .row{margin-top:9px}
+#send-note{margin-top:8px;color:#ffe0a4}
+#send-note:empty{display:none}
+#personal-row{display:flex;align-items:center;min-height:44px;margin-top:6px;font-size:14px;cursor:pointer}
+#personal{flex:none;width:22px;height:22px;margin:0 10px 0 0;accent-color:#f0cf8e}
+#personal-row small{display:block;margin-top:2px;color:#bdc9e4;font-size:12px}
+#link{width:100%;min-height:44px;margin-top:8px;border:1px solid #526587;border-radius:8px;background:#10192f;color:#f2effb;padding:7px 10px;font-size:16px}
+/* The card stands up out of the envelope, which then slides away below it. */
+#envelope{position:absolute;top:0;left:0;width:100%;height:100%;padding:0;border:0;border-radius:8px;background:none}
+#envelope:disabled{opacity:1}
+#envelope .paper{position:absolute;left:50%;top:50%;width:280px;height:190px;margin:-115px 0 0 -140px;border-radius:6px;background:#d9c5a2;box-shadow:0 14px 34px #090f23b0}
+#envelope .paper::before{content:"";position:absolute;top:0;left:0;width:0;height:0;border:solid transparent;border-width:95px 140px;border-left-color:#ecdcbc;border-right-color:#ecdcbc;border-bottom-color:#f4e7cd;border-radius:6px}
+#envelope .paper::after{content:"";position:absolute;top:0;left:0;width:0;height:0;border:solid transparent;border-width:112px 140px 0;border-top-color:#fbf0d9;transform-origin:50% 0;filter:drop-shadow(0 2px 2px #6b533f77)}
+#envelope .seal{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-28px 0 0 -23px;border-radius:50%;background:#b0503f;color:#ffe9c8;font-size:22px;line-height:46px;box-shadow:0 2px 6px #5c302a88}
+#envelope .label{position:absolute;left:4px;right:4px;top:50%;margin-top:92px;white-space:normal;font-size:14px;color:#d6deef}
+#envelope b{display:block;margin-bottom:4px;color:#fff3cd;font-size:18px}
+.sealed .card{visibility:hidden;opacity:0;transform:translateY(12%) scale(.55)}
+.opening .card{transition:transform .8s .45s ease-out,opacity .25s .45s}
+.opening #envelope .paper::after{transition:transform .4s;transform:scaleY(-.9)}
+.opening #envelope .seal,.opening #envelope .label{transition:opacity .2s;opacity:0}
+.opening #envelope{transition:transform .6s .8s ease-in,opacity .5s .9s;transform:translateY(60%);opacity:0}
 #save-hint,#save-note{margin:10px 0;color:#d6deef;font-size:14px;line-height:1.5}
 @media(min-width:760px),(min-width:560px) and (max-height:500px){
   #editor{max-width:1000px;display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,380px);grid-template-rows:auto 1fr;grid-column-gap:28px;padding:20px}
@@ -65,21 +112,39 @@ input::placeholder{color:#aab7d1}
   #editor .tools{grid-column:2;margin-top:0}
 }
 @media(min-width:560px) and (max-height:500px){#editor{padding:8px 14px}header p{display:none}}
+@media(prefers-reduced-motion:reduce){#newest{animation:none}.opening *,.opening *::after{transition:none!important}}
 </style>
 </head>
 <body>
   <main id="editor">
-    <header><h1>새해 인사 엽서</h1><p>마을을 꾸며 한 장 만들어 보세요.</p></header>
-    <section class="desk" id="desk" aria-label="엽서 미리보기">
+    <header><h1 id="title" tabindex="-1">새해 인사 엽서</h1><p id="about">보내면 친구가 장식을 더해 답장해요.</p></header>
+    <p id="broken" role="alert" hidden>링크가 중간에 잘렸거나 바뀌어서 엽서를 열 수 없어요. 보낸 친구에게 링크를 다시 받아 주세요. 아래에서 새 엽서를 만들 수도 있어요.</p>
+    <section class="desk" id="desk" aria-label="엽서">
       <div class="card" id="card">
         <canvas id="paper" width="960" height="1200" role="img" aria-label="엽서 미리보기"></canvas>
         <div class="picture" id="picture">
           <canvas id="sky" aria-hidden="true"></canvas>
+          <canvas id="fire" width="436" height="440" aria-hidden="true"></canvas>
           <canvas id="scene" aria-hidden="true"></canvas>
           <div id="spots" role="group" aria-label="꾸밀 자리"></div>
+          <span id="newest" aria-hidden="true" hidden></span>
           <p id="trouble" role="alert" hidden></p>
         </div>
       </div>
+      <button type="button" id="envelope" hidden>
+        <span class="paper"></span><span class="seal">✦</span>
+        <span class="label"><b id="envelope-from"></b><span>눌러서 열기</span></span>
+      </button>
+    </section>
+    <section class="tools" id="reading" aria-label="받은 엽서" hidden>
+      <div class="row head"><h2 id="reading-title" tabindex="-1"></h2><span id="progress" role="img"></span></div>
+      <p id="reading-note" role="status"></p>
+      <div class="row wide">
+        <button type="button" id="keep-picture">이미지로 저장</button>
+        <button type="button" class="gold" id="answer">답장하기</button>
+      </div>
+      <div class="row" id="others-row" hidden><span>다른 엽서</span><span id="others"></span></div>
+      <button type="button" class="plain" id="fresh">새 엽서 만들기</button>
     </section>
     <section class="tools" id="tools" aria-label="엽서 꾸미기">
       <p id="spot-note" role="status"></p>
@@ -100,12 +165,22 @@ input::placeholder{color:#aab7d1}
   </main>
   <main id="finished" hidden>
     <header><h1 id="finished-title" tabindex="-1">엽서가 완성됐어요</h1></header>
-    <img id="result" alt="완성한 새해 인사 엽서">
+    <img id="result" alt="완성한 엽서">
+    <section id="send" aria-label="친구에게 보내기" hidden>
+      <p id="send-about"></p>
+      <label id="personal-row"><input type="checkbox" id="personal"><span><span id="personal-label"></span><small id="personal-note"></small></span></label>
+      <div class="row wide">
+        <button type="button" id="copy">링크 복사</button>
+        <button type="button" class="gold" id="send-friend" hidden>친구에게 보내기</button>
+      </div>
+      <p id="send-note" role="status"></p>
+      <input id="link" readonly aria-label="엽서 링크" hidden>
+    </section>
     <p id="save-hint" hidden></p>
-    <div class="row">
+    <div class="row wide">
       <button type="button" id="again">더 꾸미기</button>
-      <button type="button" id="share" hidden>공유</button>
-      <a class="gold" id="save">이미지 저장</a>
+      <button type="button" id="share" hidden>이미지 공유</button>
+      <a id="save">이미지 저장</a>
     </div>
     <p id="save-note" role="status"></p>
   </main>
@@ -3215,13 +3290,149 @@ class WinterSky {
 <script>
 "use strict";
 
-// One new-year postcard, made on this page alone: it never joins the plaza, sends nothing,
-// and leaves the plaza's decorations, chat and kept photo as they are.
+// What the card says and wears on a given day. The same plaza, opened in another season, wears that season.
+const SEOLLAL = {2026:[2,17],2027:[2,7],2028:[1,27],2029:[2,13],2030:[2,3],2031:[1,23],2032:[2,11],2033:[1,31],2034:[2,19],2035:[2,8]};
+const recolor = (from,to) => Object.fromEntries(from.map((color,index) => [color,to[index%to.length]]));
+const GROUND = ["#c4d6ed","#c5d9ee","#c0d4ed","#c9d9ee","#bbcee8","#c1d8ef","#ccdef1","#bbd1e9","#d2e2f1","#d6e0ee","#afc4e3"];
+const PATH = ["#9fadca","#a8b8d3","#b0c0db","#a2b5d3"];
+const SNOW = ["#b9d8ea","#adc9e3","#d7e7f3","#d8e7f4","#cadbec","#d3e5ed","#dce5f2"];   // on trees, roofs and lamps
+// The order is part of every link already sent: add at the end only, seasons and greetings alike (8 greetings at most).
+const SEASONS = [
+  {name:"newyear",title:"새해 인사 엽서",greetings:["새해 복 많이 받아요","올해도 잘 부탁해요","따뜻한 한 해 보내세요","좋은 일만 가득하길 바라요"]},
+  {name:"seollal",title:"설 인사 엽서",news:"광장에 청사초롱이 걸렸어요.",
+    greetings:["설 잘 쇠고 복 많이 받아요","떡국 맛있게 먹어요","오가는 길 조심히 다녀와요","편안한 설 보내세요"],
+    sky:["#5b1d3f22","#a3483a66","#e0915577"],paint:{"#ffc663":"#e4573f","#71576d":"#3f62ad","#66465d":"#3f62ad"}},
+  {name:"thaw",title:"겨울 안부 엽서",greetings:["잘 지내고 있어요?","감기 조심해요","곧 봄이에요, 조금만 더 힘내요","따뜻하게 지내요"]},
+  {name:"spring",title:"봄 인사 엽서",news:"광장의 눈이 녹고 꽃이 피었어요.",
+    greetings:["봄이 왔어요, 잘 지내요?","꽃 피면 같이 걸어요","따뜻한 봄 보내세요","봄처럼 좋은 일이 오길 바라요"],
+    sky:["#4a3a8033","#a85c9a66","#f0a5a877"],flakes:[1,.72,.82],
+    paint:{...recolor(GROUND,["#8fbf86","#9ac98d","#a6d096","#86b680"]),...recolor(PATH,["#d3bfa6","#dbc8ae","#e0cfb6","#cdb89e"]),...recolor(SNOW,["#f6b9cf","#f2a6c2","#fbd3df"])}},
+  {name:"green",title:"안부 엽서",news:"광장이 푸른 계절로 바뀌었어요.",
+    greetings:["잘 지내고 있어요?","문득 생각나서 보내요","오늘도 수고 많았어요","조만간 얼굴 봐요"],
+    sky:["#123a5833","#1f6b7066","#4d9a8266"],flakes:[.95,.95,.55],
+    paint:{...recolor(GROUND,["#6fae74","#78b67a","#83bd80","#67a56e"]),...recolor(PATH,["#c9b697","#d1bfa1","#d8c8ab","#c2ae90"]),...recolor(SNOW,["#5c9c79","#69a981","#7ab88b"])}}
+];
+
+function seasonOn(date) {
+  const year = date.getFullYear(), month = date.getMonth(), day = +new Date(year,month,date.getDate());
+  const [m,d] = SEOLLAL[year] || [2,5];
+  if (month > 9 || day < +new Date(year,m-1,d-10)) return 0;
+  if (day <= +new Date(year,m-1,d+3)) return 1;
+  return month < 2 ? 2 : month < 5 ? 3 : 4;
+}
+</script>
+<script>
+"use strict";
+
+// The whole card rides after the # of its link, which browsers never send to a server.
+//   "c" + base64url(bytes) + "e"
+//   0 version(4 bits) aurora(1) turn(3) | 1-3 card | 4-5 branch: one per friend who answers | 6 greeting, 255 = own words
+//   7-16 places: 0 empty, else 1 + turn*40 + kind*5 + colour | own words, name: length + UTF-16 | 2 check bytes
+// A link that was cut short, changed by hand or made by something else is refused as a whole.
+const CardLink = (() => {
+  const KINDS = ["lantern","gift","snowman","bench","guest","fox","rabbit","cat"];   // order is part of the links: add at the end only
+  const VERSION = 1, PLACES = 10, FIRST = 5, TURNS = 3, WORDS = 36, NAME = 12, OWN = 255;
+  const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  // Control characters, and the invisible ones that turn or hide the text around them.
+  const ODD = /[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u200b\u200e\u200f\u2028-\u202e\u2060-\u206f\ufeff\ufff0-\uffff]/g;
+
+  // Never through the middle of an emoji.
+  const cut = (text,most) => String(text ?? "").slice(0,most).replace(/[\uD800-\uDBFF]$/,"");
+  const clean = (text,most) => cut(String(text ?? "").replace(ODD,"").replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/g,"")
+    .replace(/(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]+/g,"$1").trim().replace(/\s+/gu," "),most).trim();
+
+  function check(bytes) {
+    let a = 17, b = 91;
+    for (const byte of bytes) { a = (a+byte)%251; b = (b+a)%251; }
+    return [a,b];
+  }
+
+  function encode({id,branch,turn,aurora,stock,words,name,places}) {
+    const bytes = [VERSION<<4 | (aurora ? 8 : 0) | turn,...id,...branch,stock ?? OWN];
+    for (let index = 0; index < PLACES; index++) {
+      const item = places[index];
+      bytes.push(item ? 1+(item.turn || 0)*40+KINDS.indexOf(item.kind)*5+item.color : 0);
+    }
+    for (const [text,most] of [...(stock === null ? [[words,WORDS]] : []),[name,NAME]]) {
+      const letters = clean(text,most);
+      bytes.push(letters.length);
+      for (let i = 0; i < letters.length; i++) bytes.push(letters.charCodeAt(i)>>8,letters.charCodeAt(i)&255);
+    }
+    bytes.push(...check(bytes));
+    let out = "";
+    for (let i = 0; i < bytes.length; i += 3) {
+      const three = bytes[i]<<16 | (bytes[i+1] ?? 0)<<8 | (bytes[i+2] ?? 0);
+      for (let k = 0; k < Math.min(4,bytes.length-i+1); k++) out += LETTERS[three>>18-6*k & 63];
+    }
+    return "c"+out+"e";
+  }
+
+  // The card in a link, or null.
+  function decode(hash) {
+    const text = String(hash).replace(/^#/,"");
+    if (text.length > 200 || !/^c[\w-]{26,}e$/.test(text)) return null;
+    const bytes = [];
+    let held = 0, bits = 0;
+    for (const letter of text.slice(1,-1)) {
+      held = (held<<6 | LETTERS.indexOf(letter)) & 0xffff;
+      bits += 6;
+      if (bits >= 8) { bits -= 8; bytes.push(held>>bits & 255); }
+    }
+    if (bytes[0]>>4 !== VERSION) return null;
+    const card = {id:bytes.slice(1,4),branch:bytes.slice(4,6),turn:bytes[0]&7,aurora:Boolean(bytes[0]&8),
+      stock:bytes[6] === OWN ? null : bytes[6],words:"",name:""};
+    card.places = bytes.slice(7,7+PLACES).map(value => value ? {turn:Math.floor((value-1)/40),
+      kind:KINDS[Math.floor((value-1)%40/5)],color:(value-1)%5} : null);
+    let at = 7+PLACES;
+    const read = () => {
+      const length = bytes[at++];
+      let letters = "";
+      for (let i = 0; i < length; i++, at += 2) letters += String.fromCharCode(bytes[at]<<8 | bytes[at+1]);
+      return letters;
+    };
+    if (card.stock === null) card.words = read();
+    card.name = read();
+    if (card.turn > TURNS || card.stock !== null && !SEASONS[card.stock>>3]?.greetings[card.stock&7]) return null;
+    // One thing for every answer, and the first card's things in the first places.
+    const added = card.places.filter(item => item?.turn).map(item => item.turn).sort();
+    if (added.length !== card.turn || added.some((turn,index) => turn !== index+1)) return null;
+    if (card.places.some((item,index) => item && !item.turn && index >= FIRST)) return null;
+    // Lengths, letters, check bytes and leftovers in one go: only what this page itself would write is read.
+    return encode(card) === text ? card : null;
+  }
+
+  const same = (a,b) => a.join() === b.join();
+  const thing = item => item ? [item.turn,item.kind,item.color].join() : "";
+  // Judged by what stands in the plaza, not by the count: friends may answer the same link, each in their own way.
+  const holds = (card,older) => same(card.id,older.id) && (!older.turn || same(card.branch,older.branch)) && card.turn >= older.turn &&
+    older.places.every((item,index) => item ? thing(item) === thing(card.places[index]) : !(card.places[index]?.turn <= older.turn));
+  // The furthest state that grew out of this card, if this browser has one.
+  const later = (kept,card) => kept.filter(({card:other}) => other.turn > card.turn && holds(other,card))
+    .sort((a,b) => b.card.turn-a.card.turn)[0];
+  // The last thing chosen again before the friend answered: takes the place of what was sent first.
+  const corrects = (entry,old) => entry.role === "sent" && old.role === "sent" && same(entry.card.id,old.card.id) && entry.card.turn === old.card.turn &&
+    (entry.card.turn === 0 || same(entry.card.branch,old.card.branch) && holds(entry.card,{...old.card,turn:old.card.turn-1,places:old.card.places.map(item => item?.turn === old.card.turn ? null : item)}));
+  function remember(kept,entry) {
+    if (later(kept,entry.card)) return kept;
+    const known = kept.find(({hash}) => hash === entry.hash);
+    const rest = kept.filter(old => old.hash !== entry.hash && !holds(entry.card,old.card) && !corrects(entry,old));
+    return [known?.role === "sent" ? known : entry,...rest].slice(0,6);
+  }
+  return {KINDS,PLACES,FIRST,TURNS,WORDS,NAME,cut,clean,encode,decode,later,remember};
+})();
+</script>
+<script>
+"use strict";
+
+// A postcard that friends pass back and forth, one decoration at a time. It never joins the plaza and sends nothing
+// to a server: the card travels inside its link. The plaza's decorations, chat and kept photo stay as they are.
 const PAPER = {width:960,height:1200};
 const PICTURE = {left:44,top:44,width:872,height:880};
-const VIEW = {center:{x:0,y:2.3,z:3.3},azimuth:0,elevation:.24,zoom:.8,height:1};
+const VIEW = {center:{x:0,y:2.3,z:3.3},azimuth:0,elevation:.24,zoom:.74,height:1};
 // Places on the plaza floor, in the plaza's own cells (column, row).
-const SPOTS = [[2,2],[5,2],[4,2],[2,0],[5,0]].map(([column,row]) =>
+// The first card uses the first five. An answer may take any that is still empty; the last two stand so close to
+// their neighbours that they are offered one at a time, when nothing else is left.
+const SPOTS = [[2,2],[5,2],[4,2],[2,0],[5,0],[3,2],[0,0],[6,2],[3,0],[4,0]].map(([column,row]) =>
   VillageDesign.cells.findIndex(({x,z}) => x === -5.25+column*1.5 && z === 2.15+row*1.26));
 const KINDS = {
   lantern:"등불",gift:"선물",snowman:"눈사람",bench:"벤치",guest:"여행자",
@@ -3229,41 +3440,63 @@ const KINDS = {
 };
 const COATS = ["빨강","보라","청록","갈색","초록"];   // the traveller's own colours (OUTFITS)
 const COLORED = ["lantern","gift","snowman","bench","guest"];
-const GREETINGS = ["새해 복 많이 받아요","올해도 잘 부탁해요","따뜻한 한 해 보내세요","좋은 일만 가득하길 바라요"];
 const TREE = [3,0,1,2,3,4,0,1,2,3,0,1].map((color,index) => ({kind:["star","bauble","bow"][index%3],color}));
-const KEEP = "byeolnun-newyear";
+const KEEP = "byeolnun-newyear", MAIL = "byeolnun-newyear-mail";
 // From November the card is for the coming year.
 const now = new Date();
 const year = now.getFullYear()+(now.getMonth() > 9 ? 1 : 0);
+const season = seasonOn(now), SEASON = SEASONS[season], GREETINGS = SEASON.greetings;
 
 const at = id => document.querySelector("#"+id);
-const paper = at("paper"), picture = at("picture"), sceneCanvas = at("scene"), skyCanvas = at("sky");
+const paper = at("paper"), picture = at("picture"), sceneCanvas = at("scene"), skyCanvas = at("sky"), fireCanvas = at("fire");
 const greeting = at("greeting"), from = at("from");
 
-const card = restore();
+const {TURNS,cut:cutText} = CardLink;
+const kept = restore();
+let mail = restoreMail();
+let mode = "make";   // make: a first card | read: a card from a link | reply: that card plus one thing
+let card = kept, received = null, receivedHash = "", sent = false;
 let selected = Math.max(0,card.spots.indexOf(null));
-let world, sky, saveUrl, resultFile, working = false;
-
-// Never through the middle of an emoji.
-function cutText(text,most) { return String(text ?? "").slice(0,most).replace(/[\uD800-\uDBFF]$/,""); }
+let world, sky, saveUrl, resultFile, link = "", working = false;
 
 function restore() {
   const fresh = {spots:[{kind:"rabbit",color:3},{kind:"lantern",color:3},null,null,null],greeting:GREETINGS[0],from:"",aurora:true};
   try {
     const kept = JSON.parse(localStorage.getItem(KEEP));
     if (!kept || !Array.isArray(kept.spots)) return fresh;
+    // A ready-made greeting follows the season; the person's own words stay.
+    const old = SEASONS.some(({greetings},index) => index !== season && greetings.includes(kept.greeting)) && !GREETINGS.includes(kept.greeting);
     return {
-      spots:SPOTS.map((_,index) => {
+      spots:SPOTS.slice(0,CardLink.FIRST).map((_,index) => {
         const item = kept.spots[index];
         return item && Object.prototype.hasOwnProperty.call(KINDS,item.kind) && [0,1,2,3,4].includes(item.color) ? {kind:item.kind,color:item.color} : null;
       }),
-      greeting:cutText(kept.greeting,36),from:cutText(kept.from,12),aurora:kept.aurora === true
+      greeting:old ? GREETINGS[0] : cutText(kept.greeting,36),from:cutText(kept.from,12),aurora:kept.aurora === true,
+      ...([kept.id,kept.branch].every((bytes,index) => Array.isArray(bytes) && bytes.length === 3-index && bytes.every(byte => Number.isInteger(byte) && byte >= 0 && byte < 256))
+        ? {id:kept.id,branch:kept.branch} : {})
     };
   } catch { return fresh; }
 }
 
 function keep() {
-  try { localStorage.setItem(KEEP,JSON.stringify(card)); } catch {}   // private window: the card still works
+  if (mode === "read") return;
+  kept.from = card.from;
+  try { localStorage.setItem(KEEP,JSON.stringify(kept)); } catch {}   // private window: the card still works
+}
+
+function restoreMail() {
+  try {
+    const rows = JSON.parse(localStorage.getItem(MAIL));
+    return (Array.isArray(rows) ? rows : []).slice(0,6).map(row => ({hash:String(row?.hash),role:row?.role === "sent" ? "sent" : "got",card:CardLink.decode(row?.hash)}))
+      .filter(row => row.card);
+  } catch { return []; }
+}
+
+function rememberMail(hash,role) {
+  const stored = restoreMail();   // another tab may have added to it
+  if (stored.length) mail = stored;
+  mail = CardLink.remember(mail,{hash,role,card:CardLink.decode(hash)});
+  try { localStorage.setItem(MAIL,JSON.stringify(mail.map(({hash,role}) => ({hash,role})))); } catch {}
 }
 
 const tidy = text => text.trim().replace(/\s+/gu," ");
@@ -3329,12 +3562,22 @@ function paintPaper(ctx) {
   ctx.restore();
 }
 
+function openSpots() {
+  if (mode === "read") return [];
+  if (mode === "make") return [0,1,2,3,4];
+  const free = received.places.map((item,index) => item ? -1 : index).filter(index => index >= 0);
+  const wide = free.filter(index => index < 8);
+  return wide.length ? wide : free.slice(0,1);
+}
+
 function update() {
   paintPaper(paper.getContext("2d"));
   paper.setAttribute("aria-label","엽서 미리보기. "+[tidy(card.greeting),tidy(card.from) && tidy(card.from)+" 드림"].filter(Boolean).join(", "));
   const item = card.spots[selected];
   spotButtons.forEach((button,index) => {
     const held = card.spots[index];
+    // An answer adds to the plaza: what others put there cannot be chosen.
+    button.hidden = !openSpots().includes(index);
     button.dataset.empty = String(!held);
     button.setAttribute("aria-pressed",String(index === selected));
     button.setAttribute("aria-label",(index+1)+"번 자리, "+(held ? KINDS[held.kind] : "빈 자리"));
@@ -3348,17 +3591,35 @@ function update() {
     button.style.setProperty("--swatch",coat ? OUTFITS[index][0] : VillageDesign.paint[index]);
     button.setAttribute("aria-label",coat ? COATS[index] : VillageDesign.colors[index]);
   });
-  const note = item ? "고른 자리에 "+KINDS[item.kind]+" · 다른 자리도 눌러 보세요." : "빈 자리를 골랐어요. 무엇을 둘까요?";
+  const note = mode === "reply" ? (item ? KINDS[item.kind]+" 하나를 더했어요. 다른 자리를 누르면 옮겨요." : "더할 장식 하나를 골라 주세요. 자리는 +로 바꿔요.")
+    : item ? "고른 자리에 "+KINDS[item.kind]+" · 다른 자리도 눌러 보세요." : "빈 자리를 골랐어요. 무엇을 둘까요?";
   if (at("spot-note").textContent !== note) at("spot-note").textContent = note;
   at("aurora").setAttribute("aria-pressed",String(card.aurora));
+  at("aurora").hidden = mode === "reply";
+  at("finish").textContent = mode === "reply" ? "답장 완성" : "엽서 완성";
+  at("finish").disabled = !at("trouble").hidden || mode === "reply" && !item;
   at("another").hidden = Boolean(card.greeting) && !GREETINGS.includes(card.greeting);   // never replaces the person's own words
   keep();
+}
+
+// The season's colours, for this page only: every box of the village is painted through cuboid().
+if (SEASON.paint) {
+  const plain = cuboid;
+  cuboid = (out,x,y,z,w,h,d,hex,...rest) => plain(out,x,y,z,w,h,d,SEASON.paint[hex] || hex,...rest);
+}
+function dressed(world) {
+  if (SEASON.flakes) world.snowPaint = SEASON.flakes;
+  return world;
 }
 
 const spotButtons = SPOTS.map((_,index) => {
   const button = document.createElement("button");
   button.type = "button";
-  button.addEventListener("click",() => { selected = index; update(); });
+  button.addEventListener("click",() => {
+    if (mode === "reply" && index !== selected) { card.spots[index] = card.spots[selected]; card.spots[selected] = null; }
+    selected = index;
+    update();
+  });
   at("spots").append(button);
   return button;
 });
@@ -3368,7 +3629,7 @@ const kindButtons = Object.entries({...KINDS,"":"비우기"}).map(([kind,name]) 
   button.dataset.kind = kind;
   button.textContent = name;
   button.addEventListener("click",() => {
-    card.spots[selected] = kind ? {kind,color:card.spots[selected]?.color ?? 3} : null;
+    card.spots[selected] = kind ? {kind,color:card.spots[selected]?.color ?? 3,turn:card.turn || 0} : null;
     update();
   });
   at("kinds").append(button);
@@ -3397,17 +3658,18 @@ function fit() {
   if (at("editor").hidden) return;
   const beside = getComputedStyle(at("editor")).display === "grid";
   const box = at("desk").getBoundingClientRect();
-  const free = innerHeight-(beside ? 40 : at("tools").offsetHeight+box.top+scrollY+24);
+  const free = innerHeight-(beside ? 40 : at(mode === "read" ? "reading" : "tools").offsetHeight+box.top+scrollY+24);
   const width = Math.floor(Math.max(180,Math.min(box.width,free*.8,560)));
   at("card").style.width = width+"px";
   at("card").style.height = width*1.25+"px";
   const scale = width/PAPER.width;
   for (const side of ["left","top","width","height"]) picture.style[side] = PICTURE[side]*scale+"px";
-  skyCanvas.style.transform = "scale("+PICTURE.width*scale/436+")";
+  skyCanvas.style.transform = fireCanvas.style.transform = "scale("+PICTURE.width*scale/436+")";
 }
 
 function draw(seconds,capture = false) {
   sky.draw(seconds,card.aurora);
+  drawFire(seconds,capture);
   const layout = [], animals = [], guests = [];
   card.spots.forEach((item,index) => {
     if (!item) return;
@@ -3420,16 +3682,45 @@ function draw(seconds,capture = false) {
     {...VIEW,captureFrame:capture,captureRatio:PICTURE.width/Math.max(1,world.cssWidth)},[],null,layout);
   if (capture) return;
   SPOTS.forEach((cell,index) => {
+    if (spotButtons[index].hidden && index !== newest) return;
     const {x,z} = VillageDesign.cells[cell], point = world.project(x,card.spots[index] ? .1 : .35,z);
     spotButtons[index].style.left = point.x.toFixed(2)+"%";
     spotButtons[index].style.top = point.y.toFixed(2)+"%";
+    if (index === newest) { at("newest").style.left = point.x.toFixed(2)+"%"; at("newest").style.top = point.y.toFixed(2)+"%"; }
   });
 }
 
 function trouble(text) {
   at("trouble").textContent = text;
   at("trouble").hidden = !text;
-  at("finish").disabled = Boolean(text);
+  at("finish").disabled = Boolean(text) || mode === "reply" && !card.spots[selected];
+  at("keep-picture").disabled = Boolean(text);
+}
+
+// Three answers complete the plaza: fireworks, small enough for an old phone.
+const FIRES = [[.24,.2,0],[.72,.13,.9],[.47,.09,1.8],[.86,.27,2.5],[.12,.1,3.1]];
+let fireDrawn = false;
+function drawFire(seconds,capture) {
+  const ctx = fireCanvas.getContext("2d"), {width,height} = fireCanvas;
+  if (fireDrawn) ctx.clearRect(0,0,width,height);
+  fireDrawn = card.turn === TURNS;
+  if (!fireDrawn) return;
+  const still = capture || sky.reducedMotion.matches;
+  FIRES.forEach(([x,y,start],index) => {
+    const age = still ? .8+index%3*.25 : (seconds+4-start)%4;
+    if (age > 2) return;
+    const reach = (1-(1-Math.min(1,age/1.3))**3)*(62+index*7), fade = Math.min(1,(2-age)/.9);
+    ctx.fillStyle = LIGHTS[index];
+    for (let spark = 0; spark < 44; spark++) {
+      const angle = spark*2.39996, far = reach*(spark%3 ? 1 : .55);
+      ctx.globalAlpha = fade*(spark%2 ? 1 : .65);
+      for (let tail = 0; tail < 4; tail++) {
+        const at = far*(1-tail*.11), size = 3.4-tail*.7;
+        ctx.fillRect(x*width+Math.cos(angle)*at-size/2,y*height+Math.sin(angle)*at+age*age*9-size/2,size,size);
+      }
+    }
+  });
+  ctx.globalAlpha = 1;
 }
 
 let lastFrame = 0;
@@ -3456,16 +3747,16 @@ async function finish() {
     paintPaper(ctx);
     draw(performance.now()/1000,true);
     // Read in the same turn as the draw: the browser clears the 3D picture afterwards.
-    for (const layer of [skyCanvas,sceneCanvas]) ctx.drawImage(layer,PICTURE.left,PICTURE.top,PICTURE.width,PICTURE.height);
+    for (const layer of [skyCanvas,fireCanvas,sceneCanvas]) ctx.drawImage(layer,PICTURE.left,PICTURE.top,PICTURE.width,PICTURE.height);
     const blob = await new Promise(resolve => output.toBlob(resolve,"image/png"));
     if (!blob?.size) throw new Error("PNG encoding failed");
-    show(new File([blob],"byeolnun-newyear-"+year+".png",{type:"image/png"}));
+    show(new File([blob],"byeolnun-"+SEASON.name+"-"+year+".png",{type:"image/png"}));
   } catch (error) {
     console.error(error);
-    at("spot-note").textContent = "엽서를 만들지 못했어요. ‘엽서 완성’을 다시 눌러 주세요.";
+    at(mode === "read" ? "reading-note" : "spot-note").textContent = "엽서를 만들지 못했어요. 한 번 더 눌러 주세요.";
   } finally {
     working = false;
-    at("finish").disabled = false;
+    at("finish").disabled = !at("trouble").hidden;
   }
 }
 
@@ -3484,6 +3775,7 @@ function show(file) {
   at("save-hint").textContent = inApp ? "앱 안의 브라우저에서는 저장 버튼이 안 될 수 있어요. 엽서를 길게 눌러 저장하고, 그것도 안 되면 화면을 캡처해 주세요."
     : "엽서를 길게 눌러 ‘사진 앱에 저장’을 고르면 사진 앱에 들어가요.";
   at("save-note").textContent = "";
+  prepareSend();
   at("editor").hidden = true;
   at("finished").hidden = false;
   scrollTo(0,0);
@@ -3494,8 +3786,9 @@ at("finish").addEventListener("click",finish);
 at("again").addEventListener("click",() => {
   at("finished").hidden = true;
   at("editor").hidden = false;
+  if (mode === "read") paintReading();
   fit();
-  at("finish").focus({preventScroll:true});
+  at(mode === "read" ? "reading-title" : "finish").focus({preventScroll:true});
 });
 at("share").addEventListener("click",async () => {
   try { await navigator.share({files:[resultFile]}); }
@@ -3504,18 +3797,231 @@ at("share").addEventListener("click",async () => {
   }
 });
 
-update();
-fit();
+// ---- Sending ---------------------------------------------------------------
+
+const ownWords = () => !GREETINGS.includes(card.greeting) && Boolean(CardLink.clean(card.greeting,CardLink.WORDS));
+
+function makeLink() {
+  if (mode === "read") return receivedHash;
+  const personal = at("personal").checked, words = CardLink.clean(card.greeting,CardLink.WORDS);
+  const stock = GREETINGS.indexOf(card.greeting);
+  return CardLink.encode({id:card.id,branch:card.branch,turn:card.turn || 0,aurora:card.aurora,places:card.spots,
+    stock:!words || personal && ownWords() ? null : season<<3 | Math.max(0,stock),words,name:personal ? card.from : ""});
+}
+
+const linkFor = hash => location.href.split(/[?#]/)[0]+"#"+hash;
+const random = count => Array.from(crypto.getRandomValues(new Uint8Array(count)));
+
+function prepareSend() {
+  const read = mode === "read", again = read && sent;
+  at("finished-title").textContent = again ? "링크를 다시 보낼 수 있어요" : read ? "이 모습을 간직해요" : mode === "reply" ? "답장이 완성됐어요" : "엽서가 완성됐어요";
+  at("again").textContent = read ? "돌아가기" : mode === "reply" ? "다시 고르기" : "더 꾸미기";
+  // A card opened from the disk has no address a friend could open.
+  at("send").hidden = read && !again || !/^https?:$/.test(location.protocol);
+  if (at("send").hidden) return;
+  if (!card.id) { card.id = random(3); card.branch = [0,0]; keep(); }
+  at("send-about").textContent = again ? "지난번에 보낸 링크 그대로예요." : card.turn === TURNS ? "세 번째 답장이라 불꽃놀이가 열렸어요. 친구에게도 보여 주세요."
+    : mode === "reply" ? "보내면 친구가 다음 장식을 더할 수 있어요. (답장 "+card.turn+"/"+TURNS+")"
+    : "받은 친구가 장식 하나를 더해 답장해요. 답장이 세 번 쌓이면 불꽃놀이가 열려요.";
+  at("personal").checked = false;
+  at("personal-row").hidden = again || !ownWords() && !CardLink.clean(card.from,CardLink.NAME);
+  at("personal-label").textContent = [ownWords() && "직접 쓴 인사말",CardLink.clean(card.from,CardLink.NAME) && "이름"].filter(Boolean).join(", ")+"도 함께 보내기";
+  at("send-note").textContent = "";
+  at("link").hidden = true;
+  at("send-friend").hidden = !navigator.share;
+  at("copy").classList.toggle("gold",!navigator.share);
+  personalNote();
+}
+
+function personalNote() {
+  at("personal-note").textContent = at("personal").checked ? "링크를 받은 사람은 누구나 볼 수 있어요."
+    : ownWords() ? "켜지 않으면 ‘"+GREETINGS[0]+"’만 보내요." : "켜지 않으면 이름 없이 보내요.";
+}
+at("personal").addEventListener("change",() => { personalNote(); at("link").hidden = true; at("send-note").textContent = ""; });
+
+function delivered(text) {
+  rememberMail(link,"sent");
+  sent = true;
+  at("send-note").textContent = text;
+}
+
+at("send-friend").addEventListener("click",async () => {
+  link = makeLink();
+  try {
+    await navigator.share({title:"별눈 마을 엽서",text:card.turn === TURNS ? "우리 광장이 완성됐어요. 열면 불꽃놀이를 볼 수 있어요." : mode === "reply" ? "답장으로 광장에 장식 하나를 더했어요." : "엽서를 보냈어요. 열어서 장식 하나를 더해 답장해 주세요.",url:linkFor(link)});
+    delivered(card.turn === TURNS ? "완성한 광장을 보냈어요." : "답장 링크를 받으면 눌러서 이어 가세요.");
+  } catch (error) { if (error.name !== "AbortError") copyLink(); }
+});
+
+async function copyLink() {
+  link = makeLink();
+  const field = at("link"), address = linkFor(link);
+  let copied = false;
+  try { await navigator.clipboard.writeText(address); copied = true; }
+  catch {   // an old browser, or a page without https
+    field.hidden = false;
+    field.value = address;
+    field.focus();
+    field.setSelectionRange(0,address.length);
+    try { copied = document.execCommand("copy"); } catch {}
+    field.hidden = copied;
+  }
+  delivered(copied ? "링크를 복사했어요. 친구와의 대화에 붙여 넣으세요." : "아래 주소를 길게 눌러 복사하세요.");
+}
+at("copy").addEventListener("click",copyLink);
+
+// ---- Receiving -------------------------------------------------------------
+
+let newest = -1;
+const subject = word => word+((word.charCodeAt(word.length-1)-0xac00)%28 ? "이" : "가");
+
+function readCard(entry,opened) {
+  mode = "read";
+  received = entry.card;
+  receivedHash = entry.hash;
+  const {turn,stock,words,name,aurora,places,id,branch} = received;
+  card = {id,branch,turn,aurora,from:name,greeting:stock === null ? words : SEASONS[stock>>3].greetings[stock&7],
+    spots:places.map(item => item && {...item})};
+  newest = turn ? places.findIndex(item => item?.turn === turn) : -1;
+  sent = entry.role === "sent";
+  update();
+  paintReading(opened);
+  fit();
+}
+
+function paintReading(opened) {
+  const {turn,name} = received, whole = turn === TURNS, last = card.spots[newest];
+  at("newest").hidden = !last;
+  at("reading-title").textContent = whole ? "광장이 완성됐어요" : sent ? "내가 보낸 엽서" : name ? name+" 님의 "+(turn ? "답장" : "엽서") : "친구가 보낸 "+(turn ? "답장" : "엽서");
+  const lines = [];
+  if (opened === "older") lines.push("이미 이어진 엽서라서 가장 최근 모습을 보여 드려요.");
+  if (whole) lines.push("세 번의 답장이 모여 불꽃놀이가 열렸어요.");
+  else if (last) lines.push("이번에 "+subject(KINDS[last.kind])+" 늘었어요.");
+  if (!opened && SEASON.news) lines.push(SEASON.news);
+  if (!whole) lines.push(sent ? "답장이 오면 받은 링크를 눌러 주세요." : "장식 하나를 더해 돌려보낼 수 있어요.");
+  at("reading-note").textContent = lines.join(" ");
+  at("progress").setAttribute("aria-label","답장 "+turn+" / "+TURNS);
+  at("progress").textContent = "";
+  for (let index = 1; index <= TURNS; index++) {
+    const dot = document.createElement("i");
+    dot.className = index <= turn ? "on" : "";
+    dot.textContent = index === TURNS ? "✦" : "";
+    at("progress").append(dot);
+  }
+  at("keep-picture").textContent = sent ? "링크·이미지" : "이미지로 저장";
+  at("answer").hidden = whole;
+  at("fresh").className = whole ? "gold plain" : "plain";
+  at("answer").textContent = sent ? "장식 하나 더하기" : "답장하기";
+  at("others").textContent = "";
+  for (const entry of mail) {
+    if (entry.hash === receivedHash) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = (entry.role === "sent" ? "내가 보낸 엽서" : entry.card.name || "친구")+" "+entry.card.turn+"/"+TURNS;
+    button.addEventListener("click",() => { if (working) return; history.replaceState(null,"",location.pathname+location.search); readCard(entry); at("reading-title").focus({preventScroll:true}); });
+    at("others").append(button);
+  }
+  at("others-row").hidden = !at("others").childElementCount;
+}
+
+function startReply() {
+  if (working) return;
+  mode = "reply";
+  newest = -1;
+  at("newest").hidden = true;
+  const {turn,aurora,places,id,branch} = received;
+  card = {id,branch:turn ? branch : random(2),turn:turn+1,aurora,greeting:GREETINGS[0],from:kept.from,spots:places.map(item => item && {...item})};
+  selected = openSpots()[0];
+  showMode();
+  at("title").focus({preventScroll:true});
+}
+
+function startMake() {
+  if (working) return;
+  mode = "make";
+  newest = -1;
+  at("newest").hidden = true;
+  if (kept.id) { delete kept.id; delete kept.branch; }   // another exchange
+  card = kept;
+  selected = Math.max(0,card.spots.indexOf(null));
+  if (location.hash) history.replaceState(null,"",location.pathname+location.search);
+  showMode();
+  at("title").focus({preventScroll:true});
+}
+
+function showMode() {
+  greeting.value = card.greeting;
+  from.value = card.from;
+  at("title").textContent = mode === "reply" ? "답장하기" : SEASON.title;
+  at("about").textContent = mode === "reply" ? "장식 하나를 더해 보내요." : mode === "read" ? "" : "보내면 친구가 장식을 더해 답장해요.";
+  at("tools").hidden = mode === "read";
+  at("reading").hidden = mode !== "read";
+  update();
+  fit();
+  scrollTo(0,0);
+}
+
+function openEnvelope() {
+  at("envelope").disabled = true;
+  at("desk").classList.add("opening");
+  at("desk").classList.remove("sealed");
+  setTimeout(() => {
+    at("envelope").hidden = true;
+    at("desk").classList.remove("opening");
+    at("reading").classList.remove("sealed");
+    at("reading-title").focus({preventScroll:true});
+  },sky?.reducedMotion.matches ? 0 : 1450);
+}
+
+at("envelope").addEventListener("click",openEnvelope);
+at("answer").addEventListener("click",startReply);
+at("keep-picture").addEventListener("click",finish);
+at("fresh").addEventListener("click",startMake);
+// Another link opened in the same tab.
+addEventListener("hashchange",() => location.reload());
+
+document.title = SEASON.title+" · 별눈 마을";
+const hash = location.hash.slice(1);
+if (hash[0] === "c") {   // anything else after the # is not ours
+  const arrived = CardLink.decode(hash);
+  const newer = arrived && CardLink.later(mail,arrived);
+  if (newer) readCard(newer,"older");
+  else if (arrived) {
+    rememberMail(hash,"got");
+    readCard(mail[0],"new");
+    at("envelope-from").textContent = sent ? "내가 보낸 엽서" : arrived.name ? arrived.name+" 님이 보낸 엽서" : "친구가 보낸 엽서";
+    at("envelope").hidden = false;
+    at("desk").classList.add("sealed");
+    at("reading").classList.add("sealed");
+  } else {
+    at("broken").hidden = false;
+    if (mail.length) readCard(mail[0]);
+  }
+} else if (mail.length) readCard(mail[0]);
+showMode();
 addEventListener("resize",fit);
-if (typeof ResizeObserver === "function") new ResizeObserver(fit).observe(at("tools"));
+if (typeof ResizeObserver === "function") {
+  const watcher = new ResizeObserver(fit);
+  for (const part of [at("tools"),at("reading"),document.querySelector("#editor header")]) watcher.observe(part);
+}
 sceneCanvas.addEventListener("webglcontextlost",event => { event.preventDefault(); trouble("그림이 끊겨서 되돌리는 중이에요. 꾸민 내용은 남아 있어요."); });
 sceneCanvas.addEventListener("webglcontextrestored",() => {
-  try { world = world.renewed(); trouble(""); }
+  try { world = dressed(world.renewed()); trouble(""); }
   catch (error) { console.error(error); trouble("그림을 되돌리지 못했어요. 페이지를 다시 열어 주세요. 꾸민 내용은 남아 있어요."); }
 });
 try {
-  world = new World3D(sceneCanvas);
+  world = dressed(new World3D(sceneCanvas));
   sky = new WinterSky(skyCanvas);
+  if (SEASON.sky) {
+    const plain = sky.paintBackdrop;
+    sky.paintBackdrop = function(width,height) {
+      plain.call(this,width,height);
+      const ctx = this.backdrop.getContext("2d"), light = ctx.createLinearGradient(0,0,0,height*.75);
+      SEASON.sky.forEach((color,index) => light.addColorStop(index/2,color));
+      ctx.fillStyle = light;
+      ctx.fillRect(0,0,width,height);
+    };
+  }
   requestAnimationFrame(frame);
 } catch (error) {
   console.error(error);
